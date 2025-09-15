@@ -1,0 +1,32 @@
+    version: '3.8'
+    services:
+      postgres:
+        image: postgres:13
+        container_name: mood-postgres
+        restart: always
+        environment:
+          POSTGRES_USER: ${DATABASE_USER}
+          POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+          POSTGRES_DB: ${DATABASE_NAME}
+        ports:
+          - '5432:5432'
+        volumes:
+          - postgres_data:/var/lib/postgresql/data
+
+      app:
+        build: .
+        container_name: mood-nestjs-app
+        restart: always
+        ports:
+          - '${PORT}:${PORT}'
+        depends_on:
+          - postgres
+        environment:
+          DATABASE_URL: ${DATABASE_URL}
+          # Adicione outras variáveis de ambiente aqui (JWT_SECRET, etc)
+        volumes:
+          - .:/usr/src/app
+          - /usr/src/app/node_modules
+
+    volumes:
+      postgres_data:
