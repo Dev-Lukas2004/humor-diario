@@ -1,17 +1,22 @@
-import { Controller, Post, Body } from '@nestjs/common';
-import { AuthService } from './auth.service';
+// no arquivo backend/src/auth/auth.controller.ts
+import { Controller, Post, Body, HttpCode } from '@nestjs/common';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private authService: AuthService) {}
-
   @Post('signup')
-  async signUp(@Body() body: { email: string; password: string }) {
-    return this.authService.signUp(body.email, body.password);
-  }
+  @HttpCode(201) // Retorna o status 201 Created em caso de sucesso
+  signUp(@Body() body: any) {
+    console.log('--- NOVO CADASTRO RECEBIDO ---');
+    console.log('Email:', body.email);
+    console.log('Senha:', body.password);
+    console.log('---------------------------------');
 
-  @Post('signin')
-  async signIn(@Body() body: { email: string; password: string }) {
-    return this.authService.signIn(body.email, body.password);
+    // Em um projeto real, aqui você salvaria os dados em um banco de dados
+    // usando Prisma, por exemplo.
+
+    return {
+      message: 'Usuário cadastrado com sucesso!',
+      userId: Math.floor(Math.random() * 1000), // Retornando um ID de usuário falso
+    };
   }
 }

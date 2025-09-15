@@ -12,6 +12,6 @@ export class UsersController {
 
   @Get(':id')
   async findOne(@Param('id') id: string) {
-    return this.usersService.findById(Number(id));
+    return this.usersService.findById(id);
   }
 }

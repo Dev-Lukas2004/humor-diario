@@ -21,7 +21,7 @@ export class UsersService {
   }
 
   // Buscar usuário pelo ID
-  async findById(id: number) {
+  async findById(id: string) {
     return this.prisma.user.findUnique({ where: { id } });
   }
 }

@@ -9,21 +9,23 @@
     "web": "expo start --web"
   },
   "dependencies": {
-    "expo": "~51.0.21",
-    "expo-router": "~3.5.18",
-    "expo-status-bar": "~1.12.1",
-    "nativewind": "^4.0.1",
-    "react": "18.2.0",
-    "react-native": "0.74.3",
-    "react-native-svg": "15.2.0",
-    "zustand": "^4.5.4"
+    "axios": "^1.12.2",
+    "expo": "~54.0.7",
+    "expo-router": "^6.0.4",
+    "expo-status-bar": "~3.0.8",
+    "nativewind": "^4.2.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.4",
+    "react-native-svg": "15.13.0",
+    "zustand": "^5.0.8",
+    "react-native-safe-area-context": "~5.6.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.24.0",
-    "@types/react": "~18.2.79",
+    "@types/react": "~19.1.0",
     "react-native-svg-transformer": "^1.5.1",
     "tailwindcss": "^3.4.1",
-    "typescript": "~5.3.3"
+    "typescript": "~5.9.2"
   },
   "private": true
 }
